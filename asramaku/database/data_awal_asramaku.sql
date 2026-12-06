@@ -1,0 +1,148 @@
+-- Data awal AsramaKu. Jalankan di database yang tabelnya sudah dibuat (Alt+X di DBeaver).
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+INSERT INTO organisasi (id,nama,deskripsi,visi,misi) VALUES (1,'Kabinet Manakarya','','','');
+
+INSERT INTO kementerian (id_kementerian,nama,deskripsi,is_bph) VALUES
+('K01','Kominfo','',0),
+('K02','Kemendagri','',0),
+('K03','Kemenag','',0),
+('K04','Kementakel','',0),
+('K05','BPH Kabinet','',1);
+
+INSERT INTO bidang (id_bidang,nama,mentor,deskripsi) VALUES
+('A01','Akademik','Dzikrian',''),
+('A02','Entrepreneurship','Margono',''),
+('A03','Birokrat','Dony','');
+
+INSERT INTO jabatan (id_jabatan,nama) VALUES
+('J01','Presiden'),
+('J02','Koordinator Kementerian'),
+('J03','Sekretaris'),
+('J04','Bendahara'),
+('J05','Anggota Kementerian');
+
+INSERT INTO fasilitas (id_fasilitas,nama,deskripsi,foto_path) VALUES
+('F1','Lampu Kamar','Lampu penerangan pada kamar penghuni.',NULL),
+('F2','Pintu Kamar','Pintu, gagang, dan kunci kamar penghuni.',NULL),
+('F3','Kamar Mandi','Keran, kloset, dan saluran air kamar mandi.',NULL),
+('F4','Meja & Kursi','Meja dan kursi belajar di kamar penghuni.',NULL),
+('F5','Lemari','Lemari penyimpanan pribadi penghuni.',NULL);
+
+INSERT INTO kamar (id_kamar,lantai,nomor,keterangan) VALUES
+('1.03',1,3,''),
+('1.05',1,5,''),
+('1.07',1,7,''),
+('1.08',1,8,''),
+('1.09',1,9,''),
+('2.01',2,1,''),
+('2.02',2,2,''),
+('2.03',2,3,''),
+('2.05',2,5,''),
+('2.07',2,7,''),
+('2.08',2,8,''),
+('2.10',2,10,''),
+('2.11',2,11,''),
+('2.12',2,12,''),
+('3.01',3,1,''),
+('3.02',3,2,''),
+('3.03',3,3,''),
+('3.05',3,5,''),
+('3.07',3,7,''),
+('3.08',3,8,''),
+('3.09',3,9,''),
+('3.10',3,10,''),
+('3.11',3,11,''),
+('3.12',3,12,''),
+('3.13',3,13,'');
+
+INSERT INTO penghuni (id_insan,nama,tempat_lahir,tgl_lahir,jurusan,id_kamar,id_kementerian,id_jabatan,id_bidang) VALUES
+(1,'Danar Ramadhan','Indramayu','2006-09-25','Ilmu Komputer','3.09','K01','J05','A01'),
+(2,'Muhammad Arzal','Makassar','2006-08-28','Ilmu Komputer','3.05','K01','J05','A01'),
+(3,'Muhammad Rayhan Surya','Bandung','2005-12-16','Manajemen','2.08','K03','J05','A01'),
+(4,'Muhammad Fahri','Tanggerang','2006-12-22','Manajemen','3.09','K02','J05','A01'),
+(5,'M. Alfath Al Johari','Bandar Lampung','2006-10-04','Manajemen','2.01','K01','J05','A01'),
+(6,'Daya Magnetia','Cianjur','2006-08-30','Teknologi Hasil Hutan','1.05','K03','J05','A01'),
+(7,'Alwan Nujuli','Jakarta','2005-10-19','Kimia','3.10','K04','J05','A01'),
+(8,'Gerald','Jakarta','2007-12-02','Teknik Sipil','3.11','K04','J05','A01'),
+(9,'Noel Goklas','Jakarta','2005-08-26','Bioinformatika','2.07','K03','J05','A01'),
+(10,'Rafif Ghanial Anwar','Jakarta','2004-10-18','Biokimia','1.05','K02','J02','A01'),
+(11,'Muh. Abdillah Muklis','Makassar','2006-05-11','Ilmu Komputer','3.05','K01','J05','A02'),
+(12,'Zakariya Ibdurahman','Depok','2006-09-11','Teknik Mesin','2.12','K01','J02','A02'),
+(13,'Dzulfikar Najib','Cilegon','2004-02-22','Statistika','2.12','K04','J05','A02'),
+(14,'Ibnu Fatin','Lebak','2007-04-07','Manajemen Hutan','3.02','K05','J04','A03'),
+(15,'Sayid Bilal Norto Neqoro','Bogor','2004-04-26','Manajemen Agribisnis','2.03','K02','J05','A03'),
+(16,'Haikal Sebastian','Indramayu','2006-03-25','Agronomi dan Hortikultura','1.07','K02','J05','A03'),
+(17,'Muhammad Adib Zaidar','Bengkulu','2006-08-16','Ilmu dan Teknologi Kelautan','1.07','K03','J05','A03'),
+(18,'Endru Gracia','Bekasi','2006-01-07','Fisika','1.08','K04','J05','A03'),
+(19,'Muhammad Rifqiansyah','Jakarta','2004-12-04','Statistika dan Sains Data','1.08','K03','J05','A01'),
+(20,'Vega Ikmal Ramdhani','Tasikmalaya','2004-10-11','Ekonomi Sumberdaya dan Lingkungan','1.09','K03','J02','A01'),
+(21,'M. Nurfirdi arba putra','Sukabumi','2007-05-03','Silvikultur','2.05','K02','J05','A03'),
+(22,'Faiz Haydar Adira','Cimahi','2007-04-10','Ilmu dan Teknologi Kelautan','2.08','K03','J05','A01'),
+(23,'Muhammad Salim Zindani','Bandar Lampung','2006-01-05','Ekonomi Sumberdaya dan Lingkungan','2.10','K04','J05','A03'),
+(24,'Muhammad Naufal Alfarizi','Palembang','2006-09-05','Ilmu Ekonomi Syariah','2.10','K01','J05','A03'),
+(25,'Barda Naadhir Kamiil','Palembang','2006-05-28','Agronomi dan Hortikultura','2.11','K03','J05','A03'),
+(26,'Farhan Fahruroji','Kuningan','2006-08-11','Kecerdasan Buatan','3.01','K04','J05','A01'),
+(27,'I Putu Agus Adi Putra','Tambarobone','2006-03-25','Teknik Sipil dan Lingkungan','3.01','K04','J05','A02'),
+(28,'Bintang Nusantara Setiawan','Manokwari','2006-11-28','Kecerdasan Buatan','3.02','K04','J05','A03'),
+(29,'Fakhriy Annas','Jakarta','2007-06-19','Meteorologi Terapan','3.03','K04','J05','A03'),
+(30,'Muhammad Zidane Mardatillah','Surabaya','2006-03-16','Silvikultur','3.03','K02','J05','A01'),
+(31,'Arifin Muhammad Amin','Bogor','2006-01-12','Teknologi Produksi Ternak','3.07','K01','J05','A03'),
+(32,'Muhammad Atthar Alfarisi','Bukittinggi','2006-08-15','Statistika dan Sains Data','3.07','K04','J05','A01'),
+(33,'Angger Wahyu Prakoso','Semarang','2006-04-07','Teknologi Hasil Perairan','3.08','K05','J03','A03'),
+(34,'Arma Jasir Fadilah','Karawang','2007-07-12','Biologi','3.12','K03','J05','A02'),
+(35,'Muhammad Rafa Maula','Yogyakarta','2006-03-19','Agribisnis','3.12','K01','J05','A02'),
+(36,'Muhammad Haris Nurrohman','Cimahi','2006-04-25','Smart Agriculture','3.13','K03','J05','A03'),
+(37,'Glenn Emmanuel','Bandung','2006-09-04','Matematika','3.13','K01','J05','A03'),
+(38,'Zidny Ilman Nafi','Depok','2005-11-26','Ilmu Komputer','2.02','K04','J02','A01'),
+(39,'Jeremia Wira Setia Sigiro','Aek Kanopan','2006-06-25','Manajemen Kehutanan','3.08','K04','J05','A03'),
+(40,'Wildan','Sragen','2006-02-17','Ilmu Komputer','1.03','K05','J01','A03'),
+(42,'Adam Nur Alam','Marsawa','2006-08-25','Manajemen Hutan','1.03','K02','J05','A03'),
+(43,'Satria Fian Nugraha','Bandung','2007-02-10','Silvikultur','1.03','K01','J05','A03');
+
+INSERT INTO pengaduan (id_pengaduan,tanggal,deskripsi,id_kamar,id_fasilitas,status) VALUES
+(1,'2026-09-04','Lampu mati','3.09','F1','Selesai'),
+(2,'2026-09-04','Lampu mati','3.05','F1','Selesai'),
+(3,'2026-09-04','Lampu redup','2.08','F1','Selesai'),
+(4,'2026-09-04','Lampu redup','3.09','F1','Selesai'),
+(5,'2026-09-13','Gagang pintu patah','2.01','F2','Selesai'),
+(6,'2026-09-13','Gagang pintu patah','1.05','F2','Selesai'),
+(7,'2026-09-13','Pintu tidak bisa ditutup','3.10','F2','Selesai'),
+(8,'2026-09-13','Pintu patah','3.11','F2','Selesai'),
+(9,'2026-09-20','Keran bocor','2.07','F3','Menunggu'),
+(10,'2026-09-20','Air kotor','1.05','F3','Menunggu'),
+(11,'2026-09-20','Kloset tersumbat','3.05','F3','Menunggu'),
+(12,'2026-09-27','Keran bocor','2.12','F3','Menunggu'),
+(13,'2026-09-27','Meja & kursi rapuh','2.12','F4','Menunggu'),
+(14,'2026-09-27','Kaki kursi patah','3.02','F4','Menunggu'),
+(15,'2026-09-27','Meja miring','2.03','F4','Menunggu'),
+(16,'2026-09-16','Lampu konslet','1.07','F1','Diproses'),
+(17,'2026-09-16','Lampu konslet','1.07','F1','Diproses'),
+(18,'2026-09-16','Lampu konslet','1.08','F1','Diproses'),
+(19,'2026-09-16','Lampu mati','1.08','F1','Diproses'),
+(20,'2026-09-16','Gagang lemari lepas','1.09','F5','Diproses'),
+(21,'2026-09-20','Pintu lemari patah','2.05','F5','Menunggu'),
+(22,'2026-09-20','Rak lemari goyang','2.08','F5','Menunggu'),
+(23,'2026-09-20','Pintu lemari patah','2.10','F5','Menunggu'),
+(24,'2026-09-20','Pintu lemari patah','2.10','F5','Menunggu'),
+(25,'2026-09-20','Pintu lemari patah','2.11','F5','Menunggu'),
+(26,'2026-09-20','Pintu lemari patah','3.01','F5','Menunggu'),
+(27,'2026-09-18','Gagang lemari lepas','3.01','F5','Diproses'),
+(28,'2026-09-18','Meja retak','3.02','F4','Diproses'),
+(29,'2026-09-18','Kursi rapuh','3.03','F4','Diproses'),
+(30,'2026-09-18','Kaki kursi rapuh','3.03','F4','Diproses'),
+(31,'2026-09-18','Lampu mati','3.07','F1','Diproses'),
+(32,'2026-09-05','Lampu mati','3.07','F1','Selesai'),
+(33,'2026-09-05','Lampu redup','3.08','F1','Selesai'),
+(34,'2026-09-05','Lampu redup','3.12','F1','Selesai'),
+(35,'2026-09-05','Tidak bisa dikunci','3.12','F2','Selesai'),
+(36,'2026-09-05','Tidak bisa dikunci','3.13','F2','Selesai'),
+(37,'2026-09-09','Tidak bisa dikunci','3.13','F2','Selesai'),
+(38,'2026-09-09','Kunci hilang','2.02','F2','Selesai'),
+(39,'2026-09-09','Kunci hilang','3.08','F2','Selesai'),
+(40,'2026-09-09','z','1.03','F2','Selesai'),
+(41,'2026-09-07','Kunci hilang','1.03','F2','Selesai'),
+(42,'2026-09-07','Kunci hilang','1.03','F2','Selesai');
+
+SET FOREIGN_KEY_CHECKS = 1;

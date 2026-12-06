@@ -1,0 +1,36 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AsramaKu</title><link rel="stylesheet" href="assets/css/style.css"></head><body>
+<div id="login"><div class="lcard"><div class="lbrand"><div class="brandmark">AK</div><div><b style="color:#172554;font-size:16px">AsramaKu</b><small>Asrama Kepemimpinan Putra IPB</small></div></div>
+<h2>Masuk ke Sistem</h2><p>Pilih peran, lalu masukkan akun Anda.</p>
+<div class="roletabs"><button type="button" data-role="admin" class="active">Admin</button><button type="button" data-role="insan">Pengguna / Insan</button></div>
+<form id="loginform" onsubmit="doLogin(event);return false" novalidate><div class="field"><label id="lu">Username</label><input id="lun" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required></div><div class="field"><label>Password</label><input id="lpw" type="password" autocomplete="current-password" autocapitalize="off" required></div><div class="lerr" id="lerr"></div><button type="button" class="btn" id="loginbtn" style="width:100%;cursor:pointer" onclick="doLogin(event)">Masuk</button></form>
+<div class="notice" id="lhint"></div></div></div>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">AK</div><div class="brandtext"><b>AsramaKu</b><small>Asrama Kepemimpinan Putra</small></div></div>
+ <div class="navlabel">MENU UTAMA</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span><span class="navtxt">Dashboard</span></button>
+  <button data-page="anggota"><span class="ico">♙</span><span class="navtxt">Data Penghuni</span></button>
+  <button data-page="pengaduan"><span class="ico">▤</span><span class="navtxt">Pengaduan</span></button>
+ </nav>
+ <div class="navlabel">PENGELOLAAN</div>
+ <nav class="nav">
+  <button id="masterbtn"><span class="ico">⚙</span><span class="navtxt">Data Master</span><span class="navtxt" id="caret" style="margin-left:auto">▾</span></button>
+  <div class="sub" id="sub"><button data-page="org">Organisasi</button><button data-page="bidang">Bidang</button><button data-page="fasilitas">Fasilitas</button></div>
+  <button data-page="kamar"><span class="ico">▦</span><span class="navtxt">Kamar</span></button>
+</nav>
+ <nav class="nav logoutwrap"><button id="logoutbtn" onclick="doLogout()"><span class="ico">⎋</span><span class="navtxt">Keluar</span></button></nav>
+ <div class="sidebottom">Prototype interaktif · Data dari database form<br>IPB University</div>
+</aside>
+<main>
+ <header class="topbar"><div class="crumb">Asrama Kepemimpinan / <b id="crumb">Dashboard</b></div><div class="profile"><div class="avatar" id="pav">A</div><div><b id="pname">Administrator</b><small id="prole">Pengelola Asrama</small></div></div></header>
+ <section id="view"></section>
+</main>
+</div>
+<div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h3 id="modtitle">Form</h3><button class="x" onclick="closeModal()">✕</button></div><form id="modalform" novalidate><div class="modalbody" id="modalbody"></div><div class="modalfoot"><button type="button" class="btn light" onclick="closeModal()">Batal</button><button class="btn" type="button" onclick="window.modalSubmit&&window.modalSubmit()">Simpan</button></div></form></div></div>
+<div class="modalback" id="cfback"><div class="modal" style="width:min(400px,100%)"><div class="modalhead"><h3>Konfirmasi</h3></div><div style="padding:20px 22px" id="cfmsg"></div><div class="modalfoot"><button type="button" class="btn light" onclick="cfClose(false)">Batal</button><button type="button" class="btn" id="cfok" style="background:var(--red)" onclick="cfClose(true)">Hapus</button></div></div></div>
+<div class="modalback" id="rmback"><div class="modal" style="width:min(440px,100%)"><div class="modalhead"><h3 id="rmtitle"></h3><button class="x" onclick="$('#rmback').classList.remove('show')">✕</button></div><ul id="rmlist" style="margin:0;padding:18px 22px 18px 40px;line-height:1.9"></ul></div></div>
+<div class="modalback" id="lbback" onclick="closePhoto()" style="background:#0b1226dd"><div style="max-width:min(760px,94vw);text-align:center" onclick="event.stopPropagation()"><img id="lbimg" alt="" style="max-width:100%;max-height:78vh;border-radius:12px;background:#fff"><div style="color:#fff;margin-top:10px;font-weight:600"><span id="lbcap"></span> <button class="x" style="margin-left:10px" onclick="closePhoto()">Tutup ✕</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="assets/js/app.js"></script>
+</body></html>
